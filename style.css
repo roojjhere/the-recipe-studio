@@ -1,0 +1,195 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+}
+
+.container{
+    width: 100%;
+    background-color: #e2e5e8;
+    background-image: linear-gradient(98deg, #e2e5e8 0%, #ffffff 100%);
+}
+
+.navContainer{
+    width: 100%;
+    background-color: #000;
+    background-image: linear-gradient(160deg, #000000 0%, #8085d0 100%);
+    min-height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+nav{
+    width: 100%;
+    overflow-x: hidden;
+}
+
+#navList{
+    width: 100%;
+    padding: 0 25px;
+    list-style: none;
+    font-size: 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#navList a{
+    text-decoration: none;
+    color: azure;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+#navList a:hover{
+    color: #ffd166;
+}
+
+#navLogo{
+    color: azure;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+#navItems{
+    display: flex;
+    gap: 40px;
+}
+
+.footerBox{
+    text-align: center;
+    padding: 30px;
+    margin-top: 20px;
+    min-height: 40px;
+    background-color: #000;
+    background-image: linear-gradient(160deg, #000000 0%, #8085d0 100%);
+}
+
+.footerBox p{
+    color: azure;
+    font-size: 18px;
+}
+
+.contentBox{
+    width: 70%;
+    margin: auto;
+    max-width: 1200px;
+    border-radius: 20px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px;
+    box-shadow: 1px 1px 30px black;
+}
+
+main{
+    padding: 50px 0;
+}
+.item{
+    background-color: #fff8f0;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px (0,0,0,0.1);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.rightBox{
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s linear 0s;
+    box-shadow: 1px 1px 10px black;
+    border-radius: 20px
+}
+
+.rightBox img{
+    height: 280px;
+    width: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: all 0.6s linear 0s;
+}
+
+.rightBox:hover{
+    transform: scale(1.1);
+}
+
+.rightBox .overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(36, 34, 34, 0.713);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: all 0.3s linear 0s;
+}
+
+.rightBox:hover .overlay{
+    opacity: 1;
+}
+
+.rightBox .overlay span{
+    color: white;
+    font-size: 1rem;
+}
+
+.leftBox{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.leftBox h2{
+    font-size: 1.7rem;
+}
+
+.ingBox{
+    font-size: 1.1rem;
+}
+
+.ingBox{
+    margin: 8px  0;
+}
+
+.recipeBox{
+    font-size: 1.1rem;
+}
+
+@media(max-width:768px){
+
+    #navList{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    #navItems{
+        gap:15px;
+    }
+
+    .contentBox{
+        width:95%;
+        padding:20px;
+    }
+
+    .item{
+        flex-direction:column;
+        gap:30px;
+    }
+
+    .rightBox img{
+        width:100%;
+    }
+}
