@@ -1,195 +1,613 @@
-*{
+/*Google Font & Reset*/
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    font-family:'Poppins',sans-serif;
+html {
+    scroll-behavior: smooth;
 }
 
-.container{
-    width: 100%;
-    background-color: #e2e5e8;
-    background-image: linear-gradient(98deg, #e2e5e8 0%, #ffffff 100%);
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffaf5;
+    color: #49352c;
+    line-height: 1.7;
 }
 
-.navContainer{
+/*Navbar*/
+.container {
     width: 100%;
-    background-color: #000;
-    background-image: linear-gradient(160deg, #000000 0%, #8085d0 100%);
-    min-height: 70px;
+}
+
+.navContainer {
+    width: 100%;
+    min-height: 80px;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
+    background: linear-gradient(120deg, #4b2e24, #8b5945);
+    box-shadow: 0 4px 15px rgba(70, 40, 25, 0.12);
 }
 
-nav{
-    width: 100%;
-    overflow-x: hidden;
+html {
+    scroll-behavior: smooth;
 }
 
-#navList{
+section, .contentBox {
+    scroll-margin-top: 25px;
+}
+
+nav {
     width: 100%;
-    padding: 0 25px;
+}
+
+#navList {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
     list-style: none;
-    font-size: 2rem;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
 }
 
-#navList a{
+#navLogo {
+    color: #fff8ee;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+#navItems {
+    display: flex;
+    gap: 35px;
+}
+
+#navItems a {
     text-decoration: none;
-    color: azure;
-    font-size: 1.5rem;
+    color: #fff8ee;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+#navItems a:hover {
+    color: #ffd6b5;
+}
+
+/* Navbar underline effect */
+
+#navItems a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: #ffd6b5;
+    transition: 0.3s ease;
+}
+
+#navItems a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 400px;
+    background: linear-gradient(120deg, #f8e8d9, #fff7ee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.heroContent span {
+    color: #a66a49;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.heroContent h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: #56392d;
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.heroContent p {
+    color: #806b5f;
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.heroBtn {
+    display: inline-block;
+    background: #80543e;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
     transition: 0.3s;
 }
 
-#navList a:hover{
-    color: #ffd166;
+.heroBtn:hover {
+    background: #56392d;
+    transform: translateY(-3px);
 }
 
-#navLogo{
-    color: azure;
-    font-weight: bold;
-    font-size: 1.5rem;
-}
-
-#navItems{
-    display: flex;
-    gap: 40px;
-}
-
-.footerBox{
+/* About Section */
+.about {
+    background: #fff8f1;
     text-align: center;
-    padding: 30px;
-    margin-top: 20px;
-    min-height: 40px;
-    background-color: #000;
-    background-image: linear-gradient(160deg, #000000 0%, #8085d0 100%);
-}
-
-.footerBox p{
-    color: azure;
-    font-size: 18px;
-}
-
-.contentBox{
-    width: 70%;
-    margin: auto;
-    max-width: 1200px;
+    padding: 65px 20px;
+    margin: 40px auto;
+    max-width: 1100px;
     border-radius: 20px;
-    background-color: white;
+}
+
+.about h2, .contact h2 {
+    color: #56392d;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.about p, .contact p {
+    color: #806b5f;
+    max-width: 650px;
+    margin: auto;
+}
+
+/*Contact Section*/
+.contact {
+    text-align: center;
+    padding: 65px 20px;
+    background: #f4e3d5;
+}
+
+.contact a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #80543e;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.contact a:hover {
+    background: #56392d;
+    transform: translateY(-3px);
+}
+
+/*  Mobile */
+@media (max-width: 600px) {
+    .about h2,
+    .contact h2 {
+        font-size: 1.5rem;
+    }
+
+    .about,
+    .contact {
+        padding: 40px 20px;
+        margin: 20px 12px;
+    }
+}
+/*Categories Section*/
+.categories {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.categories h2 {
+    color: #56392d;
+    font-size: 2rem;
+}
+
+.categories p {
+    color: #806b5f;
+    margin: 8px 0 25px;
+}
+
+.categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.categoryCard {
+    background: #fff0e4;
+    padding: 25px 10px;
+    border-radius: 15px;
+    color: #704832;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.categoryCard:hover {
+    background: #80543e;
+    color: white;
+    transform: translateY(-5px);
+}
+
+@media(max-width: 600px) {
+    .categoryGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/*Main Content*/
+main {
+    padding: 65px 0;
+}
+
+.contentBox {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px;
+    border-radius: 25px;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    padding: 40px;
-    box-shadow: 1px 1px 30px black;
+    gap: 35px;
+    box-shadow: 0 10px 40px rgba(91, 58, 40, 0.08);
 }
 
-main{
-    padding: 50px 0;
-}
-.item{
-    background-color: #fff8f0;
-    padding: 30px;
+/*Recipe Cards*/
+.item {
+    background: #fff8f1;
+    padding: 35px;
     border-radius: 20px;
-    box-shadow: 0 10px 25px (0,0,0,0.1);
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
+    gap: 35px;
+    border: 1px solid #f3e5d9;
+    box-shadow: 0 5px 20px rgba(80, 50, 30, 0.06);
+    transition: 0.35s ease;
 }
 
-.rightBox{
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(80, 50, 30, 0.12);
+}
+
+/*Recipe Text*/
+.leftBox {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+}
+
+.leftBox h2 {
+    color: #613c2e;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.leftBox h2:first-child {
+    font-size: 2rem;
+    color: #9b5c40;
+}
+
+.ingBox,
+.recipeBox {
+    padding-left: 22px;
+    margin-top: 8px;
+    color: #725b4f;
+    font-size: 0.95rem;
+}
+
+.ingBox li,
+.recipeBox li {
+    padding: 4px 0;
+}
+
+.ingBox li::marker {
+    color: #c17c55;
+}
+
+.recipeBox li::marker {
+    color: #a66a49;
+    font-weight: 600;
+}
+
+/*Recipe Images*/
+.rightBox {
     position: relative;
     overflow: hidden;
-    transition: all 0.3s linear 0s;
-    box-shadow: 1px 1px 10px black;
-    border-radius: 20px
-}
-
-.rightBox img{
-    height: 280px;
+    flex-shrink: 0;
     width: 300px;
-    object-fit: cover;
-    border-radius: 20px;
-    transition: all 0.6s linear 0s;
+    height: 280px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(60, 35, 20, 0.15);
+    transition: 0.4s ease;
 }
 
-.rightBox:hover{
+.rightBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.rightBox:hover img {
     transform: scale(1.1);
 }
 
-.rightBox .overlay{
+/*Image Overlay*/
+.rightBox .overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background-color: rgba(36, 34, 34, 0.713);
-    border-radius: 20px;
+    inset: 0;
+    background: rgba(54, 31, 22, 0.65);
     display: flex;
     justify-content: center;
     align-items: center;
     opacity: 0;
-    transition: all 0.3s linear 0s;
+    transition: 0.35s ease;
 }
 
-.rightBox:hover .overlay{
+.rightBox:hover .overlay {
     opacity: 1;
 }
 
-.rightBox .overlay span{
+.rightBox .overlay span {
     color: white;
     font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid white;
+    border-radius: 30px;
 }
 
-.leftBox{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+/*Newsletter Section*/
+.newsletter {
+    background: #f4e3d5;
+    text-align: center;
+    padding: 55px 20px;
+    margin-top: 40px;
 }
 
-.leftBox h2{
-    font-size: 1.7rem;
+.newsletter h2 {
+    color: #56392d;
+    font-size: 1.8rem;
 }
 
-.ingBox{
-    font-size: 1.1rem;
+.newsletter p {
+    color: #806b5f;
+    margin: 12px 0 20px;
 }
 
-.ingBox{
-    margin: 8px  0;
+.newsletter a {
+    display: inline-block;
+    background: #80543e;
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 25px;
 }
 
-.recipeBox{
-    font-size: 1.1rem;
+/*Footer*/
+.footerBox {
+    text-align: center;
+    padding: 25px 15px;
+    background: linear-gradient(120deg, #4b2e24, #8b5945);
 }
 
-@media(max-width:768px){
+.footerBox p {
+    color: #fff8ee;
+    font-size: 0.9rem;
+}
 
-    #navList{
-        flex-direction:column;
-        gap:20px;
+/*Tablet Responsive*/
+
+@media (max-width: 900px) {
+
+    .contentBox {
+        width: 92%;
+        padding: 25px;
     }
 
-    #navItems{
-        gap:15px;
+    .item {
+        padding: 25px;
+        gap: 25px;
     }
 
-    .contentBox{
-        width:95%;
-        padding:20px;
+    .rightBox {
+        width: 250px;
+        height: 250px;
     }
 
-    .item{
-        flex-direction:column;
-        gap:30px;
-    }
-
-    .rightBox img{
-        width:100%;
+    .leftBox h2:first-child {
+        font-size: 1.7rem;
     }
 }
+
+/*Mobile Responsive*/
+
+@media (max-width: 600px) {
+
+    .navContainer {
+        padding: 18px 0;
+    }
+
+    #navList {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #navLogo {
+        font-size: 1.4rem;
+    }
+
+    #navItems {
+        gap: 25px;
+    }
+
+    #navItems a {
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding: 30px 0;
+    }
+
+    .contentBox {
+        width: 94%;
+        padding: 15px;
+        gap: 22px;
+        border-radius: 18px;
+    }
+
+    .item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 22px;
+    }
+
+    .leftBox {
+        gap: 14px;
+    }
+
+    .leftBox h2 {
+        font-size: 1.25rem;
+    }
+
+    .leftBox h2:first-child {
+        font-size: 1.7rem;
+    }
+
+    .ingBox,
+    .recipeBox {
+        font-size: 0.88rem;
+    }
+
+    .rightBox {
+        width: 100%;
+        height: 230px;
+    }
+
+    /* Keep image overlay visible on touch devices */
+    .rightBox .overlay {
+        opacity: 0;
+    }
+
+    .footerBox p {
+        font-size: 0.75rem;
+    }
+}
+
+::selection {
+    background: #d9ad91;
+    color: white;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item {
+    animation: fadeIn 0.8s ease both;
+}
+
+.item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/*Buttons Styling */
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.heroBtn,
+.newsletter a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: #80543e;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid #80543e;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.heroBtn:hover, .newsletter a:hover {
+    background: transparent;
+    color: #80543e;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(128, 84, 62, 0.15);
+}
+
+.heroBtn:active, .newsletter a:active {
+    transform: scale(0.96);
+}
+
+/*Navigation Links*/
+
+#navItems a {
+    display: inline-block;
+    padding: 8px 4px;
+    transition: color 0.3s ease;
+}
+
+#navItems a:hover {
+    color: #ffd6b5;
+}
+
+#navItems a:focus-visible,
+.heroBtn:focus-visible,
+.newsletter a:focus-visible {
+    outline: 3px solid #d9ad91;
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+a:focus-visible {
+    outline: 2px solid #a66a49;
+    outline-offset: 4px;
+}       
